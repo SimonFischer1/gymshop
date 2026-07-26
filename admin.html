@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — Bilder hochladen (lokal vorbereiten)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .admin{max-width:1100px;margin:2rem auto;padding:1rem;background:rgba(255,255,255,0.02);border-radius:8px}
+    label{font-weight:700}
+    table{width:100%;border-collapse:collapse;margin-top:1rem}
+    th,td{padding:8px;border-bottom:1px solid rgba(255,255,255,0.03);text-align:left}
+    .small{font-size:0.9rem;color:var(--muted)}
+    .controls{display:flex;gap:0.5rem;align-items:center}
+    .btn.inline{padding:8px 10px;border-radius:6px;background:var(--accent);color:#000;font-weight:700;text-decoration:none}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/gym1/">
+        <img src="assets/logo.svg" alt="SIMFIT" class="brand-logo" />
+      </a>
+      <nav class="main-nav" aria-label="Hauptnavigation">
+        <a href="/gym1/">Über Uns</a>
+        <a href="/gym1/#mitglieder">Mitgliedschaften</a>
+        <a href="/gymshop/">Shop</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="admin">
+      <h2>Admin: Bilder vorbereiten & products.json aktualisieren</h2>
+      <p class="small">Mit diesem Tool kannst du lokal Bilder auswählen, diese Produkt‑IDs zuweisen und eine ZIP‑Datei herunterladen, die die Bilddateien (im Ordner <code>assets/</code>) sowie eine aktualisierte <code>products.json</code> enthält. Lade die ZIP auf GitHub hoch (oder entpacke lokal und pushe), damit die Bilder auf der Seite verfügbar sind.</p>
+
+      <div>
+        <label for="imageFiles">Wähle Produktbilder (mehrere)</label>
+        <input id="imageFiles" type="file" accept="image/*" multiple />
+      </div>
+
+      <div style="margin-top:1rem">
+        <button id="loadProducts" class="btn inline">Produkte laden</button>
+        <button id="generateZip" class="btn inline" disabled>ZIP mit Bildern & products.json erstellen</button>
+        <span id="status" class="small" style="margin-left:10px"></span>
+      </div>
+
+      <div id="mapping" style="margin-top:1rem"></div>
+
+      <hr style="margin-top:1.2rem" />
+      <h3>Anleitung</h3>
+      <ol>
+        <li>Wähle oben die Bilddateien von deinem Rechner aus.</li>
+        <li>Klicke auf "Produkte laden" — die aktuelle <code>products.json</code> wird geladen und du kannst jedem Produkt eine Bilddatei zuordnen.</li>
+        <li>Klicke auf "ZIP erstellen" — du erhältst eine ZIP mit <code>assets/</code> (deinen Bildern) und einer aktualisierten <code>products.json</code>.</li>
+        <li>Entpacke die ZIP lokal und pushe die Dateien oder lade per GitHub Web UI die Bilder in <code>assets/</code> und ersetze die <code>products.json</code>.</li>
+      </ol>
+
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js"></script>
+  <script src="admin.js" defer></script>
+</body>
+</html>

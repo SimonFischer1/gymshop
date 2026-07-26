@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GymShop — Produkte</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="/gym1/">&larr; Zurück zur Hauptseite</a>
+      <h1>GymShop</h1>
+      <button id="cart-btn" aria-label="Warenkorb">🛒 <span id="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <input id="search" placeholder="Produkte suchen..." />
+      <select id="category-filter">
+        <option value="all">Alle Kategorien</option>
+      </select>
+    </section>
+
+    <section id="products" class="grid" aria-live="polite">
+      <!-- Produkte werden hier gerendert -->
+    </section>
+
+    <h2>Unsere Sponsoren</h2>
+    <section id="sponsors" class="sponsor-grid">
+      <!-- Sponsor-Produkte -->
+    </section>
+  </main>
+
+  <!-- Produkt Modal -->
+  <div id="product-modal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <button class="close">✕</button>
+      <div class="modal-body">
+        <img id="modal-img" src="assets/logo.svg" alt="Produktbild" />
+        <div class="modal-info">
+          <h3 id="modal-title"></h3>
+          <p id="modal-desc"></p>
+          <p class="price" id="modal-price"></p>
+
+          <details id="modal-specs">
+            <summary>Technische Daten</summary>
+            <div id="specs-list"></div>
+          </details>
+
+          <div class="modal-actions">
+            <label>
+              Menge: <input id="modal-qty" type="number" min="1" value="1" />
+            </label>
+            <button id="add-to-cart">In den Warenkorb</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <header>
+      <h3>Warenkorb</h3>
+      <button id="close-cart">✕</button>
+    </header>
+    <ul id="cart-items"></ul>
+    <footer>
+      <div class="total">Gesamt: <span id="cart-total">0.00€</span></div>
+      <button id="checkout">Zur Kasse</button>
+    </footer>
+  </aside>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

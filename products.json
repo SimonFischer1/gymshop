@@ -1,0 +1,72 @@
+[
+  {
+    "id":"tshirt-m",
+    "name":"Gym T‑Shirt",
+    "category":"Kleidung",
+    "price":24.90,
+    "description":"Atmungsaktives T‑Shirt mit Gym‑Logo. Regular Fit.",
+    "specs":[{"title":"Material","content":"100% Baumwolle (Ringgesponnen)"},{"title":"Pflege","content":"30°C Maschinenwäsche"}],
+    "image":"assets/tshirt.svg",
+    "sponsor":false
+  },
+  {
+    "id":"shorts-01",
+    "name":"Sport Shorts",
+    "category":"Kleidung",
+    "price":29.90,
+    "description":"Leichte Shorts mit seitlichen Taschen und Logo.",
+    "specs":[{"title":"Material","content":"Polyester-Mix, schnell trocknend"},{"title":"Größen","content":"S, M, L, XL"}],
+    "image":"assets/shorts.svg",
+    "sponsor":false
+  },
+  {
+    "id":"hoodie-zip",
+    "name":"Hoodie Zipper",
+    "category":"Kleidung",
+    "price":54.90,
+    "description":"Kapuzenpullover mit Reißverschluss und gesticktem Logo.",
+    "specs":[{"title":"Material","content":"80% Baumwolle, 20% Polyester"},{"title":"Funktionen","content":"Kängurutasche, robuster Reißverschluss"}],
+    "image":"assets/hoodie.svg",
+    "sponsor":false
+  },
+  {
+    "id":"socks-3p",
+    "name":"Sport Socken (3er Pack)",
+    "category":"Accessoires",
+    "price":12.90,
+    "description":"Komfortable Trainingsocken mit Logo-Patch.",
+    "specs":[{"title":"Material","content":"Baumwollmischung mit Nylonstruktur"}],
+    "image":"assets/socks.svg",
+    "sponsor":false
+  },
+  {
+    "id":"cap-01",
+    "name":"Cap",
+    "category":"Accessoires",
+    "price":19.90,
+    "description":"Basecap mit verstellbarem Verschluss und Logo.",
+    "specs":[{"title":"Verschluss","content":"Metallverschluss, verstellbar"}],
+    "image":"assets/cap.svg",
+    "sponsor":false
+  },
+  {
+    "id":"keychain-01",
+    "name":"Schlüsselanhänger",
+    "category":"Merch",
+    "price":6.90,
+    "description":"Kleiner Metall‑Schlüsselanhänger mit Gravur deines Logos.",
+    "specs":[{"title":"Größe","content":"4cm x 2cm"}],
+    "image":"assets/keychain.svg",
+    "sponsor":false
+  },
+  {
+    "id":"sponsor-prod-01",
+    "name":"Sponsor Drink",
+    "category":"Getränke",
+    "price":2.90,
+    "description":"Isotonisches Sportgetränk unseres Sponsors.",
+    "specs":[{"title":"Volumen","content":"500ml"},{"title":"Zutaten","content":"Wasser, Elektrolyte, Aroma"}],
+    "image":"assets/sponsor1.svg",
+    "sponsor":true
+  }
+]

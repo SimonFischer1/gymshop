@@ -1,0 +1,12 @@
+{
+  "name": "gymshop-backend",
+  "version": "1.0.0",
+  "description": "Serverless helpers for GymShop (Stripe Checkout)",
+  "main": "api/create-checkout-session.js",
+  "scripts": {
+    "start": "node api/create-checkout-session.js"
+  },
+  "dependencies": {
+    "stripe": "^12.7.0"
+  }
+}

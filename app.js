@@ -1,4 +1,4 @@
-// app.js — kleines Shop-Frontend
+// app.js — Shop frontend with Stripe Checkout integration
 const PRODUCTS_URL = 'products.json'
 let products = []
 let cart = {}
@@ -16,7 +16,7 @@ async function load(){
 }
 
 function renderProducts(list){
-  const container = document.getElementById('products')
+  const container = document.querySelector('.grid')
   container.innerHTML = ''
   list.forEach(p => {
     const el = document.createElement('article')
@@ -36,6 +36,7 @@ function renderProducts(list){
 
 function renderSponsors(){
   const el = document.getElementById('sponsors')
+  el.innerHTML = ''
   const sponsors = products.filter(p=>p.sponsor)
   sponsors.forEach(s => {
     const box = document.createElement('div')
@@ -103,7 +104,8 @@ function loadCart(){ cart = JSON.parse(localStorage.getItem('gymshop_cart')||'{}
 
 function updateCartCount(){
   const count = Object.values(cart).reduce((a,b)=>a+b,0)
-  document.getElementById('cart-count').textContent = count
+  const el = document.getElementById('cart-count')
+  if(el) el.textContent = count
 }
 
 function openCart(){
@@ -143,11 +145,40 @@ function renderCart(){
   }))
 }
 
+// Stripe checkout flow: call serverless endpoint to create a Checkout Session
+async function checkoutWithStripe(){
+  if(Object.keys(cart).length===0){ alert('Dein Warenkorb ist leer'); return }
+  const items = Object.entries(cart).map(([id, qty])=>({id, qty}))
+  try{
+    const res = await fetch('/api/create-checkout-session', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({items, successUrl: window.location.origin + '/success.html', cancelUrl: window.location.origin})
+    })
+    if(!res.ok){
+      const txt = await res.text()
+      throw new Error(txt || 'Fehler beim Erstellen der Session')
+    }
+    const data = await res.json()
+    if(data.url){
+      // Redirect to Stripe Checkout
+      window.location = data.url
+    } else {
+      throw new Error('Keine Checkout‑URL erhalten')
+    }
+  }catch(err){
+    console.error(err)
+    alert('Checkout fehlgeschlagen: ' + (err.message||err))
+  }
+}
+
 // Events
 window.addEventListener('load', load)
-document.querySelector('.close').addEventListener('click', closeModal)
+document.querySelectorAll('.close').forEach(b=>b.addEventListener('click', closeModal))
 document.getElementById('product-modal').addEventListener('click', e=>{ if(e.target===e.currentTarget) closeModal() })
-document.getElementById('cart-btn').addEventListener('click', openCart)
-document.getElementById('close-cart').addEventListener('click', closeCart)
-document.getElementById('checkout').addEventListener('click', ()=> alert('Checkout: Dies ist eine Demo. Implementiere ein echtes Checkout-System z.B. mit Stripe.'))
-
+const cartBtn = document.getElementById('cart-btn')
+if(cartBtn) cartBtn.addEventListener('click', openCart)
+const closeCartBtn = document.getElementById('close-cart')
+if(closeCartBtn) closeCartBtn.addEventListener('click', closeCart)
+const checkoutBtn = document.getElementById('checkout')
+if(checkoutBtn) checkoutBtn.addEventListener('click', checkoutWithStripe)

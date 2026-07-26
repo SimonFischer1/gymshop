@@ -3,33 +3,70 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>GymShop — Produkte</title>
+  <title>SIMFIT Shop — Produkte</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="site-header">
-    <div class="container">
-      <a class="logo" href="/gym1/">&larr; Zurück zur Hauptseite</a>
-      <h1>GymShop</h1>
-      <button id="cart-btn" aria-label="Warenkorb">🛒 <span id="cart-count">0</span></button>
+    <div class="container header-inner">
+      <a class="brand" href="/gym1/">
+        <img src="assets/logo.svg" alt="SIMFIT" class="brand-logo" />
+      </a>
+
+      <nav class="main-nav" aria-label="Hauptnavigation">
+        <a href="/gym1/">Über Uns</a>
+        <a href="/gym1/#mitglieder">Mitgliedschaften</a>
+        <a class="active" href="/gymshop/">Shop</a>
+        <a href="/gym1/#bewertungen">Bewertungen</a>
+        <a href="/gym1/#sponsoring">Sponsoring</a>
+        <a href="/gym1/#kontakt">Kontakt</a>
+        <a href="/gym1/#kursplan">Kursplan</a>
+      </nav>
+
+      <a class="login-btn" href="#login" aria-label="Login">🔒<span>Login</span></a>
     </div>
   </header>
 
-  <main class="container">
-    <section class="controls">
-      <input id="search" placeholder="Produkte suchen..." />
-      <select id="category-filter">
-        <option value="all">Alle Kategorien</option>
-      </select>
+  <main>
+    <!-- Hero like main site -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1 class="logo-glow">SIMFIT</h1>
+        <p class="tagline">Leistung. Gesundheit. Community.</p>
+
+        <div class="hero-ctas">
+          <a class="btn primary" href="#mitglied">Mitglied werden</a>
+          <a class="btn outline" href="#kursplan">Kursplan</a>
+          <a class="btn outline" href="#products">Shop</a>
+        </div>
+
+        <div class="rating">
+          <div class="stars">★★★★★</div>
+          <div class="score"><strong>4.9/5</strong> - Basierend auf Google Bewertungen</div>
+        </div>
+      </div>
     </section>
 
-    <section id="products" class="grid" aria-live="polite">
-      <!-- Produkte werden hier gerendert -->
-    </section>
+    <section class="shop container" id="products">
+      <header class="shop-header">
+        <h2>Shop</h2>
+        <div class="controls">
+          <input id="search" placeholder="Produkte suchen..." />
+          <select id="category-filter">
+            <option value="all">Alle Kategorien</option>
+          </select>
+          <button id="cart-btn" aria-label="Warenkorb">🛒 <span id="cart-count">0</span></button>
+        </div>
+      </header>
 
-    <h2>Unsere Sponsoren</h2>
-    <section id="sponsors" class="sponsor-grid">
-      <!-- Sponsor-Produkte -->
+      <section class="grid" aria-live="polite">
+        <!-- Produkte werden hier gerendert -->
+      </section>
+
+      <h3>Unsere Sponsoren</h3>
+      <section id="sponsors" class="sponsor-grid">
+        <!-- Sponsor-Produkte -->
+      </section>
     </section>
   </main>
 
